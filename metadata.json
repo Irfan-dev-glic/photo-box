@@ -1,0 +1,6 @@
+{
+  "name": "Funcam.id — Photobooth Online",
+  "description": "Photobooth online berbasis browser buatan Funcore Creative Labs. Potret lewat webcam atau HP, pilih frame estetik, tambah filter & stiker, lalu unduh atau bagikan lewat QR tanpa instal aplikasi.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

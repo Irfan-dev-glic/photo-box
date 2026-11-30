@@ -1,0 +1,712 @@
+FUNCAM.ID
+Blueprint Struktur & Komponen
+Analisis dan rekonstruksi arsitektur situs photobooth online funcam.id/id
+Catatan metodologi: dokumen ini disusun dari hasil render teks halaman, bukan dari source code asli. Nama folder, komponen, dan model data adalah rekonstruksi yang masuk akal. Bagian yang bersifat tebakan ditandai “kemungkinan”.
+1. Ringkasan Produk
+Funcam adalah photobooth online berbasis browser buatan Funcore Creative Labs dengan target pasar Indonesia. Pengguna dapat memotret lewat webcam di laptop, PC, atau HP, memilih frame, menambah filter dan stiker, lalu mengunduh hasilnya tanpa instal aplikasi. Hasil juga dapat dibagikan lewat QR.
+Model bisnis terdiri dari dua lapis: versi web untuk umum sebagai pintu masuk dan bahan SEO, serta layanan berlangganan untuk pebisnis photobooth dan event organizer, ditambah aplikasi desktop Funcambooth.
+Paket	Harga / 30 hari	Isi utama
+Fun Basic	Rp 50.000 (dicoret Rp 100.000)	Sesi foto tanpa batas, kustom alur dan frame, cloud 3 hari
+Fun Studio (populer)	Rp 120.000 (dicoret Rp 240.000)	Semua fitur Basic, kamera DSLR, auto-print, branding kustom, 1 perangkat
+Fun Enterprise	Rp 250.000 (dicoret Rp 500.000)	Semua fitur Studio, 3 perangkat, dukungan prioritas dan personal
+
+2. Teknologi (Inferensi)
+Indikator yang terlihat	Kesimpulan
+URL gambar /_next/image?url=…&w=1920&q=75	Next.js dengan komponen next/image (pasti)
+Konten lengkap sudah ada di HTML awal, meta SEO lengkap	Dirender di server (SSR/SSG)
+Prefix /id/…, tombol bahasa “ID”, og:locale=id_ID	Routing i18n berbasis locale
+Toggle Rp / IDR / USD pada harga	Harga multi-mata uang dari data konfigurasi
+Format .webp hampir di semua aset	Optimasi gambar sudah dipikirkan
+ID acak 20 karakter pada /preview/*.webp	Kemungkinan layanan media seperti Cloudinary
+QRIS, GoPay, OVO, DANA, Visa, Mastercard	Kemungkinan payment gateway lokal (Midtrans/Xendit)
+Aplikasi desktop dengan Canon DSLR dan printer thermal	Kemungkinan Electron atau sejenisnya, repo terpisah
+
+Yang tidak dapat dipastikan tanpa source: App Router atau Pages Router, library CSS, library animasi, serta backend dan database.
+3. Struktur Folder Proyek
+funcam/
+├─ app/
+│  └─ [locale]/                     # id (default), en
+│     ├─ layout.tsx                 # Navbar + Footer + metadata
+│     ├─ page.tsx                   # Landing page
+│     ├─ (auth)/      login · register
+│     ├─ (product)/
+│     │   ├─ frames/page.tsx        # daftar semua frame
+│     │   ├─ frames/[id]/page.tsx   # detail frame
+│     │   └─ apps/ · download/ · funcambooth/
+│     ├─ (seo)/                     # landing per kata kunci
+│     │   ├─ photobooth-online · photobooth-laptop
+│     │   ├─ photobooth-hp · photobooth-tablet · photobooth-ipad
+│     │   └─ webcam-filter-lucu · foto-webcam-online
+│     ├─ (content)/   about · blog · faq · contact
+│     └─ (legal)/     privacy · terms · disclaimer
+│                     funcambooth/privacy · funcambooth/terms
+├─ components/
+│  ├─ layout/   Navbar · LanguageSwitch · Footer
+│  ├─ landing/  Hero · About · AudienceCards · Stats · Pricing
+│  │            ScreenshotCarousel · DesktopAppPromo
+│  │            FrameShowcase · Testimonials
+│  ├─ shared/   Marquee · SectionHeading · CTAButton · Badge
+│  │            AnimatedCounter
+│  └─ frame/    FrameCard · FrameGrid
+├─ lib/         i18n · seo (metadata, canonical, JSON-LD) · api · currency
+├─ data/        plans.ts · testimonials.ts · audiences.ts · nav.ts
+├─ messages/    id.json · en.json
+└─ public/      mockup/ · preview/ · Funcam.svg · og-image.png · icons
+
+4. Peta Rute
+Kelompok	Rute (prefix /id)
+Akun	/login, /register
+Produk	/frames/{id} (contoh id 150 hingga 1477), /apps, /download, /funcambooth
+Halaman SEO	/photobooth-online, -laptop, -hp, -tablet, -ipad, /webcam-filter-lucu, /foto-webcam-online
+Konten dan bantuan	/about, /blog, /faq, /contact
+Legal	/privacy, /terms, /disclaimer, /funcambooth/privacy, /funcambooth/terms
+
+5. Hierarki Komponen Landing Page
+<RootLayout locale>
+ ├─ <Navbar>
+ │   ├─ Logo
+ │   ├─ NavLinks   → #about #gallery #frame #pricing + Unduh Aplikasi
+ │   ├─ LanguageSwitch
+ │   └─ CTAButton "Masuk"
+ │
+ ├─ <Hero>
+ │   ├─ Marquee(images: frame 1–6)
+ │   ├─ Wordmark (Funcam.svg)
+ │   ├─ H1 + tagline
+ │   ├─ CTAButton "Mulai"
+ │   └─ ScrollHint
+ │
+ ├─ <About id="about">
+ │   ├─ SectionHeading
+ │   ├─ FeatureCard × 2        (Instant, Creative)
+ │   └─ <AudienceCards>        (EO, Creator, Brand, Pribadi)
+ │
+ ├─ <TextTicker>   FOTO • EDIT • BAGIKAN • TANPA APLIKASI • UNDUH INSTAN
+ ├─ <Stats>        AnimatedCounter × 3
+ │
+ ├─ <Pricing id="pricing">
+ │   ├─ CurrencyToggle (IDR / USD)
+ │   ├─ DurationToggle (7 Hari / 1 Bulan / 3 Bulan)
+ │   ├─ PlanCard × 3           (Basic, Studio ★, Enterprise)
+ │   └─ PaymentBadges
+ │
+ ├─ <ScreenshotCarousel id="gallery">    (9 slide UI)
+ ├─ <DesktopAppPromo>                    (fitur + CTA unduh)
+ │
+ ├─ <FrameShowcase id="frame">
+ │   ├─ ValueProps ("Perpustakaan Luas", "Buat Milikmu")
+ │   ├─ FrameGrid → FrameCard × 8 → /frames/[id]
+ │   └─ CTAButton "Lihat Semua Frame"
+ │
+ ├─ <Testimonials>  Marquee → TestimonialCard × 6
+ └─ <Footer>        FooterColumn × 4 + Kontak + Sosial
+
+6. Spesifikasi Komponen Kunci
+Komponen	Props utama	Catatan
+Marquee	items, direction, speed, pauseOnHover	Dipakai di hero dan testimoni. Duplikasi list cukup sekali, bukan 4x.
+PlanCard	plan, currency, duration, highlighted	Satu komponen responsif, tidak perlu versi desktop dan mobile terpisah.
+FrameCard	id, title, category, usageCount, thumb	Tautan ke /frames/[id].
+AnimatedCounter	value, suffix, label	Mulai dari 0 saat masuk viewport (IntersectionObserver).
+ScreenshotCarousel	slides[{src, alt}]	Gunakan atribut sizes dan lazy loading.
+SectionHeading	eyebrow, title, subtitle	Menjaga hierarki H1 → H2 konsisten.
+
+Daftar komponen UI yang teridentifikasi
+•	Navbar dengan anchor scroll dan language switcher
+•	Marquee gambar (hero) dan marquee teks (ticker)
+•	Card fitur dan card persona
+•	Animated counter
+•	Pricing switcher (dua toggle) dan PlanCard
+•	Carousel screenshot
+•	FrameCard (judul, kategori, jumlah pemakaian)
+•	Testimonial marquee
+•	Footer berkolom
+•	Tombol CTA berulang (“Mulai”, “Coba Sekarang”, “Buat Frame”)
+7. Model Data
+type Plan = {
+  id: 'basic' | 'studio' | 'enterprise';
+  price: { IDR: number; USD: number };        // per durasi
+  originalPrice?: { IDR: number; USD: number };
+  desktopDevices: number;                     // ganti label "Hingga 0 Perangkat"
+  features: string[];
+  popular?: boolean;
+};
+ 
+type Frame = {
+  id: number;
+  title: string;
+  category: 'modern' | 'cute' | 'vintage' | 'newspaper'; // huruf kecil
+  usageCount: number;
+  thumbUrl: string;
+  authorId?: string;
+};
+ 
+type Testimonial = {
+  name: string; role: string; quote: string; rating: number;
+};
+
+8. Aset dan Link Source (src)
+Jenis	Lokasi
+Gambar frame	/mockup/frame/1..9.webp
+Persona (untuk siapa)	/mockup/for-who/ (event-organizer, content-creator, business-brand, personal-use)
+Ilustrasi	/mockup/about-webcam-illustration.webp
+Screenshot UI	/preview/*.webp dan photo-preview.png
+Aplikasi desktop	/preview/funcambooth/dashboard-dark.webp
+Brand	Funcam.svg, icon-192.webp, 64x64.ico, og-image.png (1200x630)
+
+Semua path di bawah relatif terhadap https://funcam.id dan diamati langsung dari halaman. Gambar disajikan lewat pengoptimal Next.js dengan pola /_next/image?url=<path-encoded>&w=<lebar>&q=75.
+Peta komponen ke link src / href
+Komponen	src / href (diamati)
+Navbar · Logo	/icon-192.webp  (tautan ke /id)
+Navbar · Unduh Aplikasi	/id/apps
+Hero · Marquee frame	/mockup/frame/1.webp … /mockup/frame/6.webp
+Hero · Wordmark	/Funcam.svg
+About · Ilustrasi webcam	/mockup/about-webcam-illustration.webp
+AudienceCards · EO	/mockup/for-who/event-organizer.webp
+AudienceCards · Creator	/mockup/for-who/content-creator.webp
+AudienceCards · Brand	/mockup/for-who/business-brand.webp
+AudienceCards · Pribadi	/mockup/for-who/personal-use.webp
+Carousel · Dashboard	/preview/cqefwekulougyzbt1hxr.webp
+Carousel · Explore Frames	/preview/c37vratbbcrkumc8ebla.webp
+Carousel · Take Photo	/preview/epkfqftvroicfqzsmcmc.webp
+Carousel · Choose Frame	/preview/cf0kocudssotykntxpx5.webp
+Carousel · Color Filters	/preview/qnamoajtnpwy1louyiyk.webp
+Carousel · Dark Mode	/preview/djogqpqsedz5d8hkj1r9.webp
+Carousel · Add Stickers	/preview/s3upk6aaztbizczurpvl.webp
+Carousel · Browse Frames	/preview/jscph3zcnb2nacfmblrf.webp
+Carousel · Art Filters	/preview/v0l7jadbnylqcckkpofd.webp
+Carousel · Photo Session	/preview/photo-preview.png
+DesktopAppPromo · Gambar	/preview/funcambooth/dashboard-dark.webp
+DesktopAppPromo · CTA	/id/apps  (footer memakai /id/download)
+FrameShowcase · Mockup	/mockup/frame/1.webp … 4.webp dan 9.webp
+FrameCard · Template populer	/id/frames/150, /145, /1477, /144, /361, /147, /589, /146
+Footer · Instagram	https://www.instagram.com/funcam.id
+Footer · TikTok	https://www.tiktok.com/@funcam.id
+Meta · Favicon dan OG	/64x64.ico, /og-image.png (1200x630)
+
+Catatan: aset di atas milik Funcam. Gunakan hanya sebagai referensi struktur. Untuk proyek Anda sendiri, buat atau simpan aset sendiri dan jangan hotlink langsung ke funcam.id.
+9. Palet Warna dan Tema untuk Gen Z
+Satu-satunya warna yang terbaca dari situs saat ini adalah theme-color #0A0A0A (hitam pekat) dan adanya tampilan Dark Mode. Karena itu usulan di bawah adalah ide desain saya, dibangun dari dasar gelap yang sudah ada lalu ditambah aksen cerah ala tren Gen Z.
+Pilihan tema
+Tema	Vibe	Warna dasar	Cocok untuk
+Neon Night (disarankan)	Gelap, neon, berani, ala konten TikTok	Hitam #0A0A0A + lime + pink	Default situs dan aplikasi. Melanjutkan identitas gelap yang sudah ada.
+Y2K Candy	Pastel manis, bintang chrome, stiker	Krem + pink permen + biru langit + lilac	Mode terang, frame bertema cute dan estetik.
+Retro Photostrip	Nostalgia film, polaroid, strip foto kotak	Krem + merah film + hitam	Event kasual, wedding, kampanye brand yang hangat.
+
+Palet utama: Neon Night
+Warna	Nama	Hex	Peran penggunaan
+ 	Ink Black	#0A0A0A	Latar utama (sama dengan theme-color saat ini)
+ 	Charcoal	#16161A	Permukaan kartu dan navbar
+ 	Graphite	#202026	Kartu terangkat, hover, garis pemisah
+ 	Off White	#F5F5F5	Teks utama di mode gelap
+ 	Ash	#A1A1AA	Teks sekunder dan harga coret
+ 	Electric Lime	#C6FF3D	Warna utama: tombol CTA, highlight kata kunci. Teks di atasnya hitam.
+ 	Bubblegum Pink	#FF4FA3	Aksen kedua: stiker, pita ticker, frame bertema cute. Teks di atasnya hitam.
+ 	Cyber Violet	#7C4DFF	Gradien dan halo latar hero. Teks di atasnya putih.
+ 	Sky Cyan	#3DE1FF	Info, filter, badge fitur. Teks di atasnya hitam.
+ 	Butter Yellow	#FFE45E	Badge “Paling Populer” dan promo. Teks di atasnya hitam.
+ 	Soft Cream	#FFF7EC	Mode terang dan bingkai polaroid / strip foto
+
+Gradien khas: linear-gradient(135deg, #7C4DFF 0%, #FF4FA3 100%), dipakai untuk halo hero dan latar mockup.
+Aturan kontras: teks hitam di atas lime, pink, cyan, dan kuning; teks putih di atas violet. Perkiraan saya kontrasnya memenuhi standar AA, tetapi tetap cek ulang dengan alat WCAG sebelum dirilis.
+Tipografi
+Peran	Font (Google Fonts)	Alasan
+Judul / display	Bricolage Grotesque (ExtraBold)	Karakter kuat dan sedikit nyeleneh, cocok untuk judul besar.
+Isi / UI	Plus Jakarta Sans	Rancangan lokal, terbaca jelas untuk bahasa Indonesia.
+Label / ticker	Space Mono (uppercase)	Kesan stempel dan kamera retro untuk pita teks dan badge.
+
+Gaya visual khas Gen Z
+•	Neo-brutalism ringan: garis tepi tebal 2px dan bayangan keras (hard shadow) 4px tanpa blur.
+•	Sudut sangat membulat (radius 20 hingga 28px) dan tombol berbentuk pill.
+•	Tipografi raksasa dengan satu kata disorot warna lime seperti stabilo.
+•	Stiker, emoji, dan bintang chrome ala Y2K sebagai dekorasi, bukan ikon korporat.
+•	Tekstur grain (noise) 4 hingga 6% di latar agar terasa seperti film.
+•	Tata letak bento grid untuk fitur, dan prioritas mobile (rasio 9:16 untuk Stories dan TikTok).
+•	Mikro-interaksi: hitung mundur, suara rana, tombol bergeser 2px saat ditekan, konfeti setelah foto.
+•	Tombol bagikan langsung ke Instagram Stories dan TikTok.
+Penerapan warna per komponen
+Komponen	Warna dan gaya
+Navbar	Latar Ink dengan blur, tautan putih, tombol “Masuk” lime solid dengan teks hitam.
+Hero	Latar Ink dengan halo gradien violet ke pink di belakang marquee, judul putih dengan satu kata lime, grain halus.
+CTAButton utama	Lime, teks hitam, pill, garis tepi dan hard shadow; saat hover bergeser 2px.
+Marquee / Ticker	Pita miring -2 derajat berlatar pink atau lime, teks hitam Space Mono uppercase.
+AudienceCards	Kartu Charcoal dengan garis tepi; tiap persona satu aksen: EO cyan, Creator pink, Brand butter, Pribadi lime.
+PlanCard	Charcoal; paket populer diberi border lime dan badge butter. Harga besar dengan font display, harga coret berwarna Ash.
+FrameCard	Thumbnail dalam bingkai polaroid krem, badge kategori berwarna aksen, jumlah pemakaian dengan ikon api.
+ScreenshotCarousel	Mockup perangkat di atas latar gradien violet ke pink.
+Testimonials	Kartu ala komentar TikTok atau chat bubble, avatar inisial berwarna aksen.
+Footer	Latar Ink, tautan Ash, hover lime, ikon Instagram dan TikTok.
+
+Contoh microcopy bernada santai
+Saat ini	Usulan
+Mulai	Gas foto!
+Coba Sekarang	Coba dulu, gratis
+Langganan Sekarang	Ambil paket ini
+Lihat Semua Frame	Intip semua frame
+Unduh	Simpan & pamerin
+
+Design token (CSS dan Tailwind)
+:root {
+  --ink:        #0A0A0A;   /* latar, sama dengan theme-color saat ini */
+  --surface:    #16161A;
+  --surface-2:  #202026;
+  --text:       #F5F5F5;
+  --text-muted: #A1A1AA;
+  --lime:       #C6FF3D;   /* utama / CTA */
+  --pink:       #FF4FA3;   /* aksen kedua / stiker */
+  --violet:     #7C4DFF;   /* gradien / highlight */
+  --cyan:       #3DE1FF;   /* info / filter */
+  --butter:     #FFE45E;   /* badge populer */
+  --cream:      #FFF7EC;   /* mode terang / strip foto */
+  --radius:     24px;
+  --stroke:     2px solid #F5F5F5;
+  --shadow-pop: 4px 4px 0 #C6FF3D;
+  --grad-hype:  linear-gradient(135deg, #7C4DFF 0%, #FF4FA3 100%);
+}
+
+// tailwind.config.ts
+theme: { extend: {
+  colors: { ink:"#0A0A0A", lime:"#C6FF3D", pink:"#FF4FA3",
+            violet:"#7C4DFF", cyan:"#3DE1FF", butter:"#FFE45E",
+            cream:"#FFF7EC" },
+  fontFamily: { display:["Bricolage Grotesque","sans-serif"],
+                body:["Plus Jakarta Sans","sans-serif"],
+                mono:["Space Mono","monospace"] },
+  boxShadow: { pop:"4px 4px 0 #C6FF3D" },
+  borderRadius: { card:"24px" }
+} }
+
+10. Alur Pengguna
+Alur pemakai biasa
+Landing → [Mulai] → Izin kamera → Pilih Frame → Ambil Foto
+        → Filter / Stiker → Unduh / QR Share
+
+Alur pelanggan berbayar
+Landing → [Pricing] → Pilih paket → Login / Register
+        → Pembayaran (QRIS / e-wallet / kartu) → Dashboard
+        → Funcambooth (desktop)
+
+11. Temuan dan Perbaikan
+Temuan	Perbaikan di blueprint
+Kartu paket muncul dua kali di DOM (kemungkinan versi desktop dan mobile)	Satu PlanCard responsif
+Label “Hingga 0 Perangkat” di Fun Basic membingungkan (kemungkinan berarti 0 perangkat desktop)	Field desktopDevices eksplisit dan label yang jelas
+Kategori frame tidak konsisten (“Cute” dan “cute”)	Normalisasi kategori ke huruf kecil
+Alt teks seragam “Frame Mockup”	Alt teks dinamis per item
+Marquee menduplikasi node berkali-kali	Duplikasi sekali saja, pause saat tidak terlihat
+Gambar hingga lebar 1920px di carousel	Atribut sizes dan lazy loading
+Testimoni berulang, semua bintang 5, tanpa verifikasi	Tambahkan sumber atau tautan yang dapat diverifikasi
+Hak cipta masih tertulis 2024	Ambil tahun dinamis dari kode
+SEO tersebar	Pusatkan di lib/seo (canonical, hreflang, JSON-LD SoftwareApplication dan FAQPage)
+
+Untuk analisis yang akurat: sertakan hasil view-source, tab Network di DevTools, atau output Wappalyzer agar framework, library CSS, dan layanan pihak ketiga dapat dipastikan.
+
+
+
+Addendum Blueprint Funcam: Bagian yang Kurang (Bagian 12-23)
+
+Sekarang isi dokumennya terbaca, jadi penilaian ini lebih akurat daripada jawaban saya sebelumnya. Dua catatan dulu:
+
+●	Dokumen ini hanya membedah landing page, padahal produknya adalah photobooth. Rute /booth bahkan tidak ada di peta rute.
+●	Hex di demo saya sebelumnya sedikit berbeda dari dokumen (#FF4D9D vs #FF4FA3, #C6F432 vs #C6FF3D). Pakai hex dari dokumen, jangan dua-duanya.
+
+Ringkasan celah
+
+#	Celah di dokumen	Dampak	Ada di bagian
+1	Tidak ada spesifikasi inti photobooth (kamera, countdown, komposisi, ekspor)	Produk utama tidak terdefinisi	12
+2	Tidak ada database, API, dan model User/Subscription/Payment	Pricing dan login tidak bisa dibangun	13-14
+3	Alur pembayaran hanya satu baris panah	Risiko status bayar salah, double charge	15
+4	Fitur "Buat Milikmu" tanpa format frame	Frame buatan pengguna tidak bisa dirender	16
+5	Share via QR tanpa aturan token, masa simpan, dan penghapusan	Risiko privasi foto	17
+6	Privasi dan hukum hanya disinggung soal aset	Foto wajah termasuk data pribadi	17
+7	Model Plan hanya punya satu harga, padahal ada 3 durasi	Toggle durasi tidak bisa jalan	18
+8	7 halaman SEO tanpa strategi konten	Risiko dianggap thin/doorway pages	19
+9	Tidak ada target performa, aksesibilitas, analitik, dan pengujian	Tidak ada ukuran "selesai"	20
+10	Tidak ada prioritas dan urutan kerja	Semua tampak sama penting	22
+
+
+12. Inti Photobooth (/[locale]/booth)
+
+Rute ini ditambahkan ke peta:
+
+Rute	Fungsi
+/booth	Ruang foto (CTA "Gas foto!" mengarah ke sini)
+/booth/result/[token]	Halaman hasil dan unduh dari QR
+
+
+Alur state
+
+
+
+Komponen
+
+Komponen	Tugas
+BoothShell	Mesin state, menyimpan hasil per langkah
+CameraView	<video> mirror, pilih kamera depan/belakang
+CountdownOverlay	Angka besar, aria-live="assertive"
+FramePicker / FilterBar	Pilih frame dan filter
+StickerLayer	Drag, resize, rotate stiker di atas foto
+ExportPanel	Unduh PNG, bagikan ke Stories, QR
+
+
+Parameter default
+
+Parameter	Nilai	Alasan
+Ukuran kanvas hasil	1080×1920 (9:16)	Cocok untuk Stories dan TikTok
+Jumlah foto	3 (strip) atau 4 (grid)	Ditentukan layout frame
+Countdown	3 detik, jeda 0,5 detik antar foto	Cukup untuk bergaya, tidak membosankan
+Mirror	Preview dicerminkan, hasil akhir tidak dicerminkan untuk teks	Teks di frame tidak boleh terbalik
+Format	PNG (unduh), JPEG q0.9 (share)	Share lebih ringan
+
+
+Hook kamera (siap pakai)
+
+// components/booth/useCamera.ts
+"use client";
+import { useCallback, useEffect, useRef, useState } from "react";
+ 
+export type CameraError =
+  | "denied" | "no-device" | "in-use" | "insecure" | "unsupported" | "unknown";
+ 
+export function useCamera(facing: "user" | "environment" = "user") {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const [status, setStatus] = useState<"idle" | "requesting" | "ready" | "error">("idle");
+  const [error, setError] = useState<CameraError | null>(null);
+ 
+  const stop = useCallback(() => {
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    streamRef.current = null;
+  }, []);
+ 
+  const fail = (e: CameraError) => { setError(e); setStatus("error"); };
+ 
+  const start = useCallback(async () => {
+    if (!window.isSecureContext) return fail("insecure");
+    if (!navigator.mediaDevices?.getUserMedia) return fail("unsupported");
+    setStatus("requesting"); setError(null); stop();
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1080 } },
+        audio: false,
+      });
+      streamRef.current = stream;
+      const v = videoRef.current;
+      if (v) { v.srcObject = stream; await v.play(); }
+      setStatus("ready");
+    } catch (err) {
+      const name = (err as DOMException).name;
+      if (name === "NotAllowedError") fail("denied");
+      else if (name === "NotFoundError" || name === "OverconstrainedError") fail("no-device");
+      else if (name === "NotReadableError") fail("in-use");
+      else fail("unknown");
+    }
+  }, [facing, stop]);
+ 
+  useEffect(() => stop, [stop]); // matikan kamera saat komponen dilepas
+  return { videoRef, status, error, start, stop };
+}
+// Di JSX: <video ref={videoRef} playsInline muted autoPlay /> (playsInline wajib untuk iOS)
+
+Kompatibilitas yang wajib diuji
+
+Masalah	Penanganan
+Hanya jalan di HTTPS atau localhost	Deteksi isSecureContext, tampilkan pesan jelas
+ctx.filter tidak didukung Safari/iOS	Fallback: CSS filter untuk preview, olah piksel atau WebGL untuk hasil
+Browser dalam aplikasi (Instagram, TikTok) sering bermasalah dengan kamera	Deteksi user agent, tampilkan "Buka di Chrome/Safari". Uji di perangkat nyata, ini tidak bisa saya pastikan dari sini
+Izin ditolak	Panduan buka pengaturan, plus tombol upload foto sebagai jalur cadangan
+Kamera dipakai aplikasi lain	Pesan khusus in-use, jangan disamakan dengan denied
+
+
+13. Database dan Model Data
+
+Dokumen menyebut backend "tidak dapat dipastikan". Ini usulan rekonstruksi yang konsisten dengan fitur yang terlihat.
+
+
+
+Tabel yang paling sering terlewat:
+
+// db/schema.ts (potongan)
+export const paymentStatus = pgEnum("payment_status",
+  ["pending", "paid", "failed", "expired", "refunded"]);
+ 
+export const payments = pgTable("payments", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  orderId: text("order_id").notNull().unique(),      // dikirim ke gateway, kunci idempotensi
+  userId: uuid("user_id").notNull(),
+  planId: text("plan_id").notNull(),
+  duration: text("duration").notNull(),              // '7d' | '30d' | '90d'
+  amount: integer("amount").notNull(),
+  currency: text("currency").notNull().default("IDR"),
+  status: paymentStatus("status").notNull().default("pending"),
+  gatewayRef: text("gateway_ref"),
+  rawPayload: jsonb("raw_payload"),                  // simpan untuk audit
+  paidAt: timestamp("paid_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+ 
+export const subscriptions = pgTable("subscriptions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id").notNull(),
+  planId: text("plan_id").notNull(),
+  startsAt: timestamp("starts_at").notNull(),
+  endsAt: timestamp("ends_at").notNull(),
+});
+ 
+export const devices = pgTable("devices", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  subscriptionId: uuid("subscription_id").notNull(),
+  fingerprintHash: text("fingerprint_hash").notNull(), // hash, bukan data mentah
+  lastSeenAt: timestamp("last_seen_at").defaultNow().notNull(),
+}, (t) => ({ uniq: unique().on(t.subscriptionId, t.fingerprintHash) }));
+ 
+export const shares = pgTable("shares", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  token: text("token").notNull().unique(),           // acak, tidak bisa ditebak
+  objectKey: text("object_key").notNull(),
+  expiresAt: timestamp("expires_at").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+14. Permukaan API
+
+Endpoint	Auth	Fungsi
+GET /frames?category=&page=	Publik	Daftar frame
+GET /frames/:slug	Publik	Detail frame
+POST /frames/:id/use	Publik, rate-limited	Hitung pemakaian saat foto diunduh
+POST /frames	Login	Kirim frame buatan sendiri (status pending)
+POST /shares	Publik, rate-limited	Unggah hasil, balas token dan URL QR
+GET /shares/:token	Publik	Ambil hasil, 404 jika kedaluwarsa
+POST /checkout	Login	Buat payment pending, balas URL/token gateway
+POST /webhooks/payment	Tanda tangan gateway	Update status pembayaran
+POST /devices/activate	Login	Aktivasi aplikasi desktop
+
+
+15. Alur Pembayaran dan Langganan
+
+
+
+Aturan yang tidak boleh dilewati:
+
+1.	Jangan percaya redirect "sukses" di browser. Hanya webhook yang terverifikasi yang mengubah status ke paid.
+2.	Idempotensi. Webhook sering terkirim ulang. Update hanya jika transisi status sah, dan kunci pada orderId.
+3.	Verifikasi tanda tangan sebelum memproses apa pun.
+4.	Kedaluwarsa. Pembayaran pending yang lewat batas menjadi expired lewat job terjadwal.
+5.	Perpanjangan menambah dari endsAt yang lama jika masih aktif, bukan dari hari ini.
+6.	Batas perangkat mengikuti desktopDevices. Aktivasi ke-N+1 ditolak dengan pesan jelas.
+
+Soal Midtrans atau Xendit: dokumen hanya menebak dari ikon pembayaran. Pilih salah satu setelah cek biaya dan metode yang kamu butuhkan, jangan berdasarkan tebakan itu.
+
+16. Spesifikasi Frame dan Editor "Buat Milikmu"
+
+Fitur ini disebut di landing page tetapi formatnya tidak didefinisikan. Prinsipnya: frame adalah PNG transparan yang digambar di atas foto, dengan "jendela" tempat foto muncul.
+
+type FrameTemplate = {
+  id: number;
+  slug: string;
+  title: string;
+  category: "modern" | "cute" | "vintage" | "newspaper";
+  layout: "strip3" | "grid4" | "single";
+  canvas: { width: 1080; height: 1920 };
+  slots: { x: number; y: number; w: number; h: number; rotate?: number }[]; // piksel kanvas
+  overlayUrl: string;        // PNG transparan, digambar DI ATAS foto
+  backgroundUrl?: string;    // opsional, digambar DI BAWAH foto
+  status: "draft" | "pending" | "published" | "rejected";
+  authorId?: string;
+  usageCount: number;
+};
+
+Contoh data frame strip tiga foto:
+
+{
+  "layout": "strip3",
+  "canvas": { "width": 1080, "height": 1920 },
+  "slots": [
+    { "x": 90, "y": 120,  "w": 900, "h": 540 },
+    { "x": 90, "y": 700,  "w": 900, "h": 540 },
+    { "x": 90, "y": 1280, "w": 900, "h": 540 }
+  ]
+}
+
+Aturan unggah untuk frame buatan pengguna:
+
+Aturan	Nilai
+Format	PNG dengan alpha
+Ukuran kanvas	Tepat 1080×1920
+Berat file	Maksimal 2 MB
+Slot	Deteksi otomatis area transparan, atau penandaan manual di editor
+Moderasi	Status pending sampai ditinjau (konten dewasa, merek dagang, wajah orang lain)
+
+
+17. Privasi, Keamanan, dan Hukum
+
+Ini bagian paling berisiko yang tidak ada di dokumen. Aplikasinya memproses foto wajah orang.
+
+Aspek	Kebijakan yang disarankan
+Pemrosesan	Default semua di browser, tidak ada yang terunggah kecuali pengguna menekan "Bagikan lewat QR"
+Token share	Acak minimal 128 bit (crypto.randomBytes(16)), jangan ID berurutan
+Masa simpan	Mengikuti paket (Basic = 3 hari). Job harian menghapus file dan baris database yang lewat expiresAt
+Metadata	Hapus EXIF (lokasi GPS) sebelum menyimpan
+Penghapusan	Tombol "Hapus sekarang" di halaman hasil
+Anak-anak	Target pengguna Gen Z termasuk di bawah umur. Sediakan teks persetujuan dan jangan menyimpan data yang tidak perlu
+Rate limit	Batasi /shares per IP dan ukuran unggahan (misalnya 5 MB) agar tidak jadi tempat hosting gratis
+Header	CSP, X-Content-Type-Options, unggahan divalidasi tipe MIME dan dibaca ulang sebagai gambar
+UGC frame	Moderasi sebelum publik (lihat bagian 16)
+
+
+Hukum: Di Indonesia berlaku UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi. Foto wajah adalah data pribadi, dan apakah masuk kategori data biometrik yang diperketat bergantung pada cara pemrosesannya. Saya bukan konsultan hukum, jadi minta peninjauan untuk kebijakan privasi sebelum diluncurkan. Untuk kebutuhan skripsi atau proyek kuliah, cukup tulis ini sebagai bagian "pertimbangan etika dan privasi".
+
+18. Model Data yang Diperbaiki
+
+Model Plan di dokumen tidak bisa mendukung toggle 7 hari / 1 bulan / 3 bulan karena hanya punya satu harga.
+
+type Duration = "7d" | "30d" | "90d";
+type Currency = "IDR" | "USD";
+ 
+type Plan = {
+  id: "basic" | "studio" | "enterprise";
+  prices: Record<Duration, Record<Currency, number>>;
+  originalPrices?: Partial<Record<Duration, Record<Currency, number>>>;
+  desktopDevices: number;        // 0 = tidak termasuk (tampilkan "Tidak termasuk", bukan "0 Perangkat")
+  cloudRetentionDays: number;    // Basic = 3
+  features: string[];
+  popular?: boolean;
+};
+
+Dokumen hanya memuat harga 30 hari (Rp 50.000, 120.000, 250.000). Harga 7 hari dan 90 hari tidak diketahui, jadi harus kamu putuskan sendiri (misalnya diskon bulk untuk 90 hari). Saya tidak mengarang angkanya.
+
+Satu catatan kritis: harga coret yang selalu persis 50% di semua paket terlihat seperti diskon permanen. Untuk produkmu, sebaiknya harga coret hanya dipakai untuk promo yang benar-benar berbatas waktu, supaya tidak terkesan menyesatkan.
+
+19. SEO yang Diperdalam
+
+Risiko utama: tujuh halaman kata kunci (photobooth-online, -laptop, -hp, -tablet, -ipad, webcam-filter-lucu, foto-webcam-online) bisa dinilai thin atau doorway pages kalau isinya hampir sama. Setiap halaman butuh konten yang benar-benar berbeda:
+
+Halaman	Sudut yang membedakan
+photobooth-laptop	Panduan webcam bawaan, resolusi, posisi cahaya
+photobooth-hp	Kamera depan/belakang, orientasi, tips di acara
+photobooth-ipad	Kompatibilitas Safari, mode kiosk
+webcam-filter-lucu	Galeri filter sebagai konten utama
+
+
+Tiap halaman minimal punya: H1 unik, panduan langkah, FAQ spesifik, dan tautan internal ke /booth serta halaman terkait.
+
+Teknis yang kurang di dokumen:
+
+// app/sitemap.ts
+import type { MetadataRoute } from "next";
+const base = "https://example.com";
+const locales = ["id", "en"];
+const paths = ["", "/frames", "/photobooth-online", "/photobooth-laptop", "/faq", "/blog"];
+ 
+export default function sitemap(): MetadataRoute.Sitemap {
+  return locales.flatMap((l) =>
+    paths.map((p) => ({
+      url: `${base}/${l}${p}`,
+      alternates: { languages: Object.fromEntries(locales.map((x) => [x, `${base}/${x}${p}`])) },
+    }))
+  );
+}
+
+// JSON-LD SoftwareApplication (taruh di landing)
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Nama Produk",
+  applicationCategory: "MultimediaApplication",
+  operatingSystem: "Web",
+  offers: { "@type": "Offer", price: "50000", priceCurrency: "IDR" },
+};
+// <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+Jangan menambahkan aggregateRating kecuali ulasannya nyata dan bisa diverifikasi. Rating palsu bisa berujung penalti.
+
+20. Non-Fungsional
+
+Target performa
+
+Metrik	Target
+LCP	≤ 2,5 detik (hero: gambar utama priority, marquee tidak boleh memblokir)
+CLS	≤ 0,1 (beri width dan height pada gambar)
+INP	≤ 200 ms
+Bundle halaman /booth	Pisahkan lewat dynamic import, jangan ikut dimuat di landing
+
+
+Aksesibilitas
+
+Hal	Aturan
+Marquee dan ticker	Hormati prefers-reduced-motion (hentikan animasi)
+Countdown	aria-live, ada alternatif tombol "ambil sekarang"
+Tombol kamera	Bisa dioperasikan dengan keyboard, fokus terlihat jelas
+Alt teks	Dinamis per frame, bukan seragam
+Stiker dan drag	Sediakan kontrol tombol panah sebagai alternatif drag
+
+
+Struktur i18n. Pisahkan per halaman agar tidak satu file raksasa: messages/id/landing.json, booth.json, errors.json. Pesan error kamera (denied, in-use, dan seterusnya) wajib ada di kedua bahasa.
+
+Analitik (peristiwa minimum)
+
+Event	Dipakai untuk
+booth_start, camera_denied	Berapa pengunjung gagal di izin kamera
+photo_session_complete	Tingkat penyelesaian sesi
+frame_selected (dengan frame_id)	Frame populer yang sebenarnya
+download, share_qr	Nilai yang diterima pengguna
+pricing_view → checkout_start → payment_paid	Corong konversi berbayar
+
+
+Matriks uji minimum: Chrome Android, Safari iOS, Chrome desktop, browser dalam aplikasi Instagram/TikTok, dan satu perangkat berkamera lemah.
+
+21. Palet dan Tema: Pelengkap
+
+●	Kontras (hitungan saya, tetap verifikasi dengan alat WCAG): teks hitam #0A0A0A di atas pink #FF4FA3 sekitar 6,5:1, putih di atas violet #7C4DFF sekitar 4,8:1 (lolos AA untuk teks normal, tetapi tipis), Ash #A1A1AA di atas Ink sekitar 7,7:1. Jangan pernah pakai lime atau kuning di atas putih.
+●	Mode terang belum punya token. Dokumen hanya mendefinisikan --cream tanpa set lengkap. Tambahkan:
+
+[data-theme="light"] {
+  --ink: #FFF7EC;          /* latar */
+  --surface: #FFFFFF;
+  --surface-2: #F2E9DB;
+  --text: #0A0A0A;
+  --text-muted: #52525B;
+  --stroke: 2px solid #0A0A0A;
+  --shadow-pop: 4px 4px 0 #0A0A0A;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .ticker { animation: none; }
+}
+
+●	Tombol lime di mode terang butuh border hitam, kalau tidak tenggelam di latar krem.
+
+22. Prioritas dan Urutan Kerja
+
+Menurut saya, dokumen aslinya menempatkan semua bagian setara. Urutan realistis untuk pengembang tunggal:
+
+Fase	Isi	Perkiraan kasar*
+0	Verifikasi tebakan teknologi (view-source, Wappalyzer), putuskan harga 7d dan 90d	1-2 hari
+1	Inti /booth: kamera, countdown, komposisi, unduh PNG, tanpa login	1-2 minggu
+2	Landing page + token tema + halaman frame (statis dulu)	1-2 minggu
+3	Share QR + penghapusan otomatis + kebijakan privasi	1 minggu
+4	Login + checkout + webhook + langganan	2-3 minggu
+5	Editor frame buatan pengguna + moderasi	2 minggu
+6	Halaman SEO dengan konten unik, analitik, uji lintas perangkat	1-2 minggu
+Ditunda	Aplikasi desktop (DSLR, auto-print)	Repo dan keahlian berbeda
+
+
+*Perkiraan kasar untuk satu orang paruh waktu, bukan hitungan pasti.
+
+Pendapat saya: jangan sentuh aplikasi desktop dan fitur berbayar dulu. Validasi dulu bahwa orang mau memakai booth web-nya. Fase 1 dan 2 sudah cukup untuk demo, portofolio, atau bahan skripsi.
+
+23. Pemetaan ke Proyek Photobox Kamu
+
+Kalau ini dipakai di proyek yang sudah ada (Next.js, Hono, Drizzle, PostgreSQL):
+
+Bagian blueprint	Tindakan
+Galeri dan booking	Sudah ada, tidak perlu dibuat ulang
+/booth, hook kamera, komposisi kanvas	Baru, taruh di apps/web
+Tabel frames, shares, payments, subscriptions	Tambahkan ke Drizzle, endpoint lewat createRoute supaya tercatat di OpenAPI/Swagger
+Tipe Plan, FrameTemplate	Taruh di packages/shared agar web dan API memakai tipe yang sama
+Payment gateway	Sudah masuk rencana kamu, ikuti bagian 15
+
+
+
+
+Bagian 12-23 ini bisa digabung ke dokumen Word lewat menu Download di bawah jawaban ini, lalu ditempel di bawah bagian 11 dokumen aslinya.
+
+Mau saya lanjutkan ke komponen Next.js untuk `/booth` (BoothShell + CameraView + komposisi ke kanvas 1080×1920, memakai token dari dokumen)? Itu langkah dengan nilai terbesar dari semua celah di atas.
+

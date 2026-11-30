@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --ink: #FFF7EC;
+  --surface: #FFFFFF;
+  --surface-2: #F2E9DB;
+  --text: #0A0A0A;
+  --text-muted: #52525B;
+  --lime: #C6FF3D;
+  --pink: #FF4FA3;
+  --violet: #7C4DFF;
+  --cyan: #3DE1FF;
+  --butter: #FFE45E;
+  --cream: #FFF7EC;
+  --stroke-color: #0A0A0A;
+  --shadow-pop: 4px 4px 0 #0A0A0A;
+  --grad-hype: linear-gradient(135deg, #7C4DFF 0%, #FF4FA3 100%);
+}
+
+.dark {
+  --ink: #0A0A0A;
+  --surface: #16161A;
+  --surface-2: #202026;
+  --text: #F5F5F5;
+  --text-muted: #A1A1AA;
+  --stroke-color: #F5F5F5;
+  --shadow-pop: 4px 4px 0 #C6FF3D;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    background-color: var(--ink);
+    color: var(--text);
+  }
+
+  body {
+    background-color: var(--ink);
+    color: var(--text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+
+  .font-mono-label {
+    font-family: "Space Mono", monospace;
+  }
+}
+
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.pop-shadow {
+  box-shadow: var(--shadow-pop);
+}
+
+.pop-shadow-hover {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pop-shadow-hover:hover {
+  transform: translate(-2px, -2px);
+}
+
+.pop-shadow-hover:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--lime);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-reverse 38s linear infinite;
+}
+
+.marquee-container:hover .animate-marquee,
+.marquee-container:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
