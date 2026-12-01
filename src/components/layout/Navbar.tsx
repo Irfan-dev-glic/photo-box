@@ -32,7 +32,7 @@ export function Navbar() {
           }}
           className="font-display text-2xl font-extrabold tracking-tight text-[var(--text)] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[var(--lime)]"
         >
-          FUNCAM
+          GENZCAM
         </a>
 
         <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-[var(--text-muted)]">

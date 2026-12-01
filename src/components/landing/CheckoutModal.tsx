@@ -30,7 +30,7 @@ export function CheckoutModal({ plan, duration, currency, onClose }: Props) {
 
   useEffect(() => {
     if (!order || order.status === 'paid') return;
-    QRCode.toDataURL(`FUNCAM-PAY:${order.orderId}:${order.amount}:${currency}`, {
+    QRCode.toDataURL(`GENZCAM-PAY:${order.orderId}:${order.amount}:${currency}`, {
       width: 240,
       margin: 2,
       color: { dark: '#0A0A0A', light: '#FFF7EC' },
@@ -191,14 +191,14 @@ export function CheckoutModal({ plan, duration, currency, onClose }: Props) {
 
             {qrUrl && (
               <div className="mx-auto w-fit rounded-2xl border-2 border-[#0A0A0A] bg-[#FFF7EC] p-3">
-                <img src={qrUrl} alt="QRIS Payment Code" className="h-44 w-44" />
+                <img src={qrUrl} alt={locale === 'id' ? 'Kode QR demo' : 'Demo QR code'} className="h-44 w-44" />
               </div>
             )}
 
             <p className="text-xs text-[var(--text-muted)]">
               {locale === 'id'
-                ? 'Status pembayaran diperbarui melalui verifikasi webhook idempoten server.'
-                : 'Payment status transitions are verified via idempotent server webhook.'}
+                ? 'Ini simulasi. Kode QR ini bukan QRIS dan tidak menerima pembayaran.'
+                : 'This is a simulation. This QR code does not accept payments.'}
             </p>
 
             {error && <p className="text-xs font-semibold text-[#FF4FA3]">{error}</p>}
@@ -211,7 +211,7 @@ export function CheckoutModal({ plan, duration, currency, onClose }: Props) {
             >
               {loading
                 ? locale === 'id' ? 'Memverifikasi...' : 'Verifying...'
-                : locale === 'id' ? 'Konfirmasi Pembayaran Selesai' : 'Confirm Completed Payment'}
+                : locale === 'id' ? 'Simulasikan Pembayaran' : 'Simulate Payment'}
             </button>
           </div>
         ) : (
@@ -231,7 +231,7 @@ export function CheckoutModal({ plan, duration, currency, onClose }: Props) {
             {order.licenseKey && (
               <div className="rounded-2xl border-2 border-[var(--stroke-color)]/30 bg-[var(--ink)] p-4 text-left">
                 <div className="text-[11px] font-mono-label text-[var(--text-muted)] uppercase">
-                  {locale === 'id' ? 'Kunci Lisensi Funcambooth' : 'Funcambooth License Key'}
+                  {locale === 'id' ? 'Kunci Lisensi GENZCAM Desktop' : 'GENZCAM Desktop License Key'}
                 </div>
                 <div className="mt-1.5 flex items-center justify-between gap-2">
                   <code className="font-mono-label text-xs font-bold text-[#C6FF3D] bg-[#0A0A0A] px-2 py-1 rounded">

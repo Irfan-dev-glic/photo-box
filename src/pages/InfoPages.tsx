@@ -79,13 +79,13 @@ export function AboutPage() {
       <div className="rounded-3xl border-2 border-[var(--stroke-color)] bg-[var(--surface)] p-7 space-y-4 text-sm leading-relaxed text-[var(--text-muted)]">
         <p>
           {locale === 'id'
-            ? 'Funcam.id dibangun oleh Funcore Creative Labs agar siapa pun dapat mengabadikan strip foto 3-cut atau 4-cut langsung dari laptop, tablet, maupun HP tanpa perlu antre di mal atau memasang aplikasi tambahan.'
-            : 'Funcam.id was built by Funcore Creative Labs so anyone can capture 3-cut or 4-cut photostrips straight from laptops, tablets, or phones without mall queues or extra app installs.'}
+            ? 'GENZCAM dibangun oleh Funcore Creative Labs agar siapa pun dapat mengabadikan strip foto 3-cut atau 4-cut langsung dari laptop, tablet, maupun HP tanpa perlu antre di mal atau memasang aplikasi tambahan.'
+            : 'GENZCAM was built by Funcore Creative Labs so anyone can capture 3-cut or 4-cut photostrips straight from laptops, tablets, or phones without mall queues or extra app installs.'}
         </p>
         <p>
           {locale === 'id'
-            ? 'Di sisi komersial, kami menggabungkan fleksibilitas web dengan aplikasi desktop Funcambooth agar vendor acara di Indonesia dapat menjalankan booth DSLR dan printer thermal dengan biaya langganan terjangkau.'
-            : 'On the commercial side, our Funcambooth desktop app connects Canon/Sony DSLRs and thermal printers for event vendors across Indonesia at an accessible subscription price.'}
+            ? 'Di sisi komersial, kami menggabungkan fleksibilitas web dengan aplikasi GENZCAM Desktop agar vendor acara di Indonesia dapat menjalankan booth DSLR dan printer thermal dengan biaya langganan terjangkau.'
+            : 'On the commercial side, our GENZCAM Desktop app connects Canon/Sony DSLRs and thermal printers for event vendors across Indonesia at an accessible subscription price.'}
         </p>
       </div>
 
@@ -132,7 +132,7 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'terms' }) {
         ) : (
           <>
             <p>
-              <strong>1. Penggunaan Layanan Web &amp; Desktop:</strong> Layanan web Funcam bebas digunakan untuk kebutuhan pribadi. Penggunaan komersial dengan tethering DSLR dan auto-print mengikuti kuota perangkat aktif pada paket Fun Studio (1 perangkat) atau Fun Enterprise (3 perangkat).
+              <strong>1. Penggunaan Layanan Web &amp; Desktop:</strong> Layanan web GENZCAM bebas digunakan untuk kebutuhan pribadi. Penggunaan komersial dengan tethering DSLR dan auto-print mengikuti kuota perangkat aktif pada paket Fun Studio (1 perangkat) atau Fun Enterprise (3 perangkat).
             </p>
             <p>
               <strong>2. Frame Buatan Pengguna (UGC):</strong> Pengguna yang mengunggah frame PNG kustom bertanggung jawab penuh atas hak cipta grafis dan memastikan tidak melanggar merek dagang pihak ketiga maupun memuat konten terlarang.
@@ -195,8 +195,8 @@ export function LoginPage() {
 
         <h1 className="font-display text-2xl font-extrabold">
           {mode === 'login'
-            ? locale === 'id' ? 'Masuk ke Akun Funcam' : 'Sign In to Funcam'
-            : locale === 'id' ? 'Buat Akun Baru' : 'Create Funcam Account'}
+            ? locale === 'id' ? 'Masuk ke Akun GENZCAM' : 'Sign In to GENZCAM'
+            : locale === 'id' ? 'Buat Akun Baru' : 'Create GENZCAM Account'}
         </h1>
 
         <form onSubmit={handleSubmit} className="space-y-4">

@@ -170,6 +170,10 @@ export async function renderPhotostripCanvas(params: {
   // 1. Background
   ctx.fillStyle = frame.bgColor;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
+  if (frame.artworkUrl) {
+    const artwork = await loadImage(frame.artworkUrl).catch(() => null);
+    if (artwork) ctx.drawImage(artwork, 0, 0, canvas.width, canvas.height);
+  }
 
   // Film sprocket holes if film style
   if (frame.borderStyle === 'film') {
@@ -210,30 +214,27 @@ export async function renderPhotostripCanvas(params: {
       ctx.translate(-(slot.x + slot.w / 2), -(slot.y + slot.h / 2));
     }
 
-    // Slot backdrop
+    ctx.beginPath();
+    if (frame.slotRadius && typeof ctx.roundRect === 'function') {
+      ctx.roundRect(slot.x, slot.y, slot.w, slot.h, frame.slotRadius);
+    } else {
+      ctx.rect(slot.x, slot.y, slot.w, slot.h);
+    }
     ctx.fillStyle = '#202026';
-    ctx.fillRect(slot.x, slot.y, slot.w, slot.h);
+    ctx.fill();
 
     if (img) {
-      if ('filter' in ctx) {
-        ctx.filter = filterPreset.cssFilter;
-      }
-      ctx.beginPath();
-      ctx.rect(slot.x, slot.y, slot.w, slot.h);
+      ctx.save();
       ctx.clip();
+      if ('filter' in ctx) ctx.filter = filterPreset.cssFilter;
       drawCoverImage(ctx, img, slot.x, slot.y, slot.w, slot.h);
-      ctx.filter = 'none';
+      ctx.restore();
     }
 
-    // Slot border
-    ctx.restore();
-    ctx.save();
-    ctx.strokeStyle = frame.borderStyle === 'dashed' ? frame.accentColor : frame.textColor;
+    ctx.strokeStyle = frame.artworkUrl || frame.borderStyle === 'dashed' ? frame.accentColor : frame.textColor;
     ctx.lineWidth = frame.borderStyle === 'editorial' ? 4 : 6;
-    if (frame.borderStyle === 'dashed') {
-      ctx.setLineDash([18, 12]);
-    }
-    ctx.strokeRect(slot.x, slot.y, slot.w, slot.h);
+    if (frame.borderStyle === 'dashed') ctx.setLineDash([18, 12]);
+    ctx.stroke();
     ctx.restore();
   });
 

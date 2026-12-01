@@ -269,7 +269,7 @@ export function BoothPage() {
     await incrementFrameUsage(selectedFrame.id);
     const link = document.createElement('a');
     link.href = composedUrl;
-    link.download = `funcam-${selectedFrame.slug}-${Date.now()}.png`;
+    link.download = `genzcam-${selectedFrame.slug}-${Date.now()}.png`;
     link.click();
   };
 
@@ -348,7 +348,7 @@ export function BoothPage() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="font-mono-label text-xs font-bold uppercase text-[var(--text-muted)]">
-            FUNCAM WEB STUDIO · 1080×1920
+            GENZCAM WEB STUDIO · 1080×1920
           </p>
           <h1 className="font-display text-2xl font-extrabold text-[var(--text)] sm:text-3xl">
             {sessionComplete
@@ -384,7 +384,7 @@ export function BoothPage() {
       {isInAppBrowser && (
         <div className="mb-6 rounded-2xl border-2 border-[#0A0A0A] bg-[#FFE45E] p-4 text-sm font-semibold text-[#0A0A0A]">
           {locale === 'id'
-            ? 'Kamu membuka Funcam lewat browser bawaan aplikasi (Instagram/TikTok). Untuk kelancaran kamera, buka halaman ini di Chrome atau Safari.'
+            ? 'Kamu membuka GENZCAM lewat browser bawaan aplikasi (Instagram/TikTok). Untuk kelancaran kamera, buka halaman ini di Chrome atau Safari.'
             : 'In-app browser detected. For reliable camera access, open this link directly in Chrome or Safari.'}
         </div>
       )}

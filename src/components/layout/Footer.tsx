@@ -22,7 +22,7 @@ export function Footer() {
               onClick={go('/')}
               className="font-display text-2xl font-extrabold tracking-tight inline-block"
             >
-              FUNCAM.ID
+              GENZCAM
             </a>
             <p className="text-sm leading-relaxed text-[var(--text-muted)] max-w-xs">
               {t.tagline}
@@ -40,7 +40,7 @@ export function Footer() {
               <li><a href="/booth" onClick={go('/booth')} className="hover:text-[var(--text)]">Web Photobooth</a></li>
               <li><a href="/frames" onClick={go('/frames')} className="hover:text-[var(--text)]">{locale === 'id' ? 'Koleksi Frame' : 'Frame Library'}</a></li>
               <li><a href="/frames/create" onClick={go('/frames/create')} className="hover:text-[var(--text)]">{locale === 'id' ? 'Buat Frame' : 'Create Frame'}</a></li>
-              <li><a href="/apps" onClick={go('/apps')} className="hover:text-[var(--text)]">Funcambooth Desktop</a></li>
+              <li><a href="/apps" onClick={go('/apps')} className="hover:text-[var(--text)]">GENZCAM Desktop</a></li>
             </ul>
           </div>
 
@@ -73,25 +73,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-4 border-t border-[var(--surface-2)] pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--text-muted)]">
-            <span>© {year} Funcore Creative Labs</span>
-            <span aria-hidden="true">·</span>
-            <a
-              href="https://www.instagram.com/funcam.id"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-[var(--text)]"
-            >
-              Instagram @funcam.id
-            </a>
-            <span aria-hidden="true">·</span>
-            <a
-              href="https://www.tiktok.com/@funcam.id"
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-[var(--text)]"
-            >
-              TikTok @funcam.id
-            </a>
+            <span>© {year} GENZCAM</span>
           </div>
 
           <div className="flex items-center gap-3">

@@ -1,13 +1,13 @@
 import { FilterPreset, Testimonial } from '../types/funcam';
 
-export const ASSETS = {
-  heroSession: '/src/assets/images/hero_photobooth_session_1796061624799.jpg',
-  audienceEo: '/src/assets/images/audience_event_organizer_1796061625157.jpg',
-  audienceCreator: '/src/assets/images/audience_content_creator_1796061625570.jpg',
-  desktopApp: '/src/assets/images/desktop_funcambooth_app_1796061625723.jpg',
-  portrait1: '/src/assets/images/frame_sample_portrait_1_1796061626132.jpg',
-  portrait2: '/src/assets/images/frame_sample_portrait_2_1796061625978.jpg',
-} as const;
+import heroSession from '../assets/images/hero_photobooth_session_1796061624799.jpg';
+import audienceEo from '../assets/images/audience_event_organizer_1796061625157.jpg';
+import audienceCreator from '../assets/images/audience_content_creator_1796061625570.jpg';
+import desktopApp from '../assets/images/desktop_funcambooth_app_1796061625723.jpg';
+import portrait1 from '../assets/images/frame_sample_portrait_1_1796061626132.jpg';
+import portrait2 from '../assets/images/frame_sample_portrait_2_1796061625978.jpg';
+
+export const ASSETS = { heroSession, audienceEo, audienceCreator, desktopApp, portrait1, portrait2 } as const;
 
 export const FILTER_PRESETS: FilterPreset[] = [
   { id: 'normal', name: 'Normal', cssFilter: 'none' },
@@ -30,8 +30,8 @@ export const TESTIMONIALS: Testimonial[] = [
       en: 'Deployed 2 wedding booths in 15 minutes',
     },
     quote: {
-      id: 'Sebelumnya kami harus bawa PC berat dan setting software ribet. Pakai Funcambooth dengan kamera Canon langsung jalan dan tamu tinggal scan QR buat ambil foto.',
-      en: 'We used to haul heavy PCs with clunky software. With Funcambooth and Canon tethering, guests scan the QR code and get their strip immediately.',
+      id: 'Sebelumnya kami harus bawa PC berat dan setting software ribet. Pakai GENZCAM Desktop dengan kamera Canon langsung jalan dan tamu tinggal scan QR buat ambil foto.',
+      en: 'We used to haul heavy PCs with clunky software. With GENZCAM Desktop and Canon tethering, guests scan the QR code and get their strip immediately.',
     },
   },
   {
@@ -114,18 +114,18 @@ export const TESTIMONIALS: Testimonial[] = [
 export const FAQ_ITEMS = [
   {
     q: {
-      id: 'Apakah harus instal aplikasi untuk pakai Funcam di HP atau laptop?',
-      en: 'Do I need to install an app to use Funcam on my phone or laptop?',
+      id: 'Apakah harus instal aplikasi untuk pakai GENZCAM di HP atau laptop?',
+      en: 'Do I need to install an app to use GENZCAM on my phone or laptop?',
     },
     a: {
-      id: 'Tidak perlu. Funcam berjalan langsung di browser modern seperti Chrome, Safari, dan Edge pada laptop, iPad, maupun smartphone Android/iOS.',
-      en: 'No installation needed. Funcam runs directly inside modern browsers like Chrome, Safari, and Edge on laptops, iPads, and smartphones.',
+      id: 'Tidak perlu. GENZCAM berjalan langsung di browser modern seperti Chrome, Safari, dan Edge pada laptop, iPad, maupun smartphone Android/iOS.',
+      en: 'No installation needed. GENZCAM runs directly inside modern browsers like Chrome, Safari, and Edge on laptops, iPads, and smartphones.',
     },
   },
   {
     q: {
-      id: 'Apakah foto saya disimpan atau dilihat oleh server Funcam?',
-      en: 'Are my photos stored or viewed on Funcam servers?',
+      id: 'Apakah foto saya disimpan atau dilihat oleh server GENZCAM?',
+      en: 'Are my photos stored or viewed on GENZCAM servers?',
     },
     a: {
       id: 'Secara default semua proses pemotretan, filter, stiker, dan penggabungan frame 1080×1920 terjadi 100% di browser Anda. Foto hanya diunggah sementara ke server jika Anda memilih membuat tautan QR Share, dan otomatis dihapus sesuai masa simpan paket (atau kapan saja lewat tombol Hapus Sekarang).',
@@ -138,18 +138,18 @@ export const FAQ_ITEMS = [
       en: 'What if camera permission is denied or opened inside Instagram/TikTok in-app browser?',
     },
     a: {
-      id: 'Browser bawaan aplikasi sosial media sering membatasi akses webcam. Kami sarankan membuka Funcam langsung di Chrome atau Safari, atau gunakan tombol Unggah Foto / Foto Sampel untuk tetap mengedit dan mencetak strip foto.',
-      en: 'In-app browsers often restrict webcam access. Open Funcam in Chrome or Safari, or use the Upload Photo / Sample Studio options inside the booth to compose strips anytime.',
+      id: 'Browser bawaan aplikasi sosial media sering membatasi akses webcam. Kami sarankan membuka GENZCAM langsung di Chrome atau Safari, atau gunakan tombol Unggah Foto / Foto Sampel untuk tetap mengedit dan mencetak strip foto.',
+      en: 'In-app browsers often restrict webcam access. Open GENZCAM in Chrome or Safari, or use the Upload Photo / Sample Studio options inside the booth to compose strips anytime.',
     },
   },
   {
     q: {
-      id: 'Apa perbedaan Funcam web gratis dengan paket Fun Studio / Funcambooth?',
-      en: 'What is the difference between free web Funcam and Fun Studio / Funcambooth?',
+      id: 'Apa perbedaan GENZCAM web gratis dengan paket Fun Studio / GENZCAM Desktop?',
+      en: 'What is the difference between free web GENZCAM and Fun Studio / GENZCAM Desktop?',
     },
     a: {
-      id: 'Versi web gratis bisa langsung dipakai untuk foto, filter, stiker, dan unduh PNG. Paket Fun Studio dan Enterprise ditujukan bagi pebisnis photobooth & event organizer yang membutuhkan aplikasi desktop Funcambooth, tethering kamera DSLR Canon/Sony, serta auto-print printer thermal.',
-      en: 'The free web booth lets anyone shoot, filter, add stickers, and download PNG strips. Fun Studio & Enterprise unlock the Funcambooth desktop app, Canon/Sony DSLR tethering, and thermal auto-printing for live events.',
+      id: 'Versi web gratis bisa langsung dipakai untuk foto, filter, stiker, dan unduh PNG. Paket Fun Studio dan Enterprise ditujukan bagi pebisnis photobooth & event organizer yang membutuhkan aplikasi GENZCAM Desktop, tethering kamera DSLR Canon/Sony, serta auto-print printer thermal.',
+      en: 'The free web booth lets anyone shoot, filter, add stickers, and download PNG strips. Fun Studio & Enterprise unlock the GENZCAM Desktop app, Canon/Sony DSLR tethering, and thermal auto-printing for live events.',
     },
   },
   {

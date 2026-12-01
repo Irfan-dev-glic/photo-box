@@ -1,6 +1,8 @@
-import { FrameTemplate } from '../types/funcam';
+import type { FrameTemplate } from '../types/funcam';
+import { SIGNATURE_FRAMES } from './signatureFrames.ts';
 
 export const INITIAL_FRAMES: FrameTemplate[] = [
+  ...SIGNATURE_FRAMES,
   {
     id: 150,
     slug: 'neon-night-strip',
@@ -17,7 +19,7 @@ export const INITIAL_FRAMES: FrameTemplate[] = [
     accentColor: '#C6FF3D',
     textColor: '#F5F5F5',
     borderStyle: 'solid',
-    footerLabel: 'FUNCAM · NEON NIGHT',
+    footerLabel: 'GENZCAM · NEON NIGHT',
     usageCount: 28410,
     authorName: 'Funcore Labs',
   },
@@ -121,7 +123,7 @@ export const INITIAL_FRAMES: FrameTemplate[] = [
     accentColor: '#0A0A0A',
     textColor: '#0A0A0A',
     borderStyle: 'dashed',
-    footerLabel: 'CLOUD NINE · FUNCAM',
+    footerLabel: 'CLOUD NINE · GENZCAM',
     usageCount: 14190,
     authorName: 'Dinda A.',
   },

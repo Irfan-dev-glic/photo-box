@@ -13,7 +13,7 @@ export function FrameCreatePage() {
   const [accentColor, setAccentColor] = useState('#C6FF3D');
   const [textColor, setTextColor] = useState('#F5F5F5');
   const [borderStyle, setBorderStyle] = useState<'solid' | 'dashed' | 'film' | 'editorial'>('solid');
-  const [footerLabel, setFooterLabel] = useState('MY STUDIO · FUNCAM');
+  const [footerLabel, setFooterLabel] = useState('MY STUDIO · GENZCAM');
   const [authorName, setAuthorName] = useState('');
   const [overlayDataUrl, setOverlayDataUrl] = useState<string | undefined>(undefined);
   const [error, setError] = useState('');
@@ -45,7 +45,7 @@ export function FrameCreatePage() {
     accentColor,
     textColor,
     borderStyle,
-    footerLabel: footerLabel || 'FUNCAM',
+    footerLabel: footerLabel || 'GENZCAM',
     overlayDataUrl,
     usageCount: 0,
     authorName: authorName || 'Anda',

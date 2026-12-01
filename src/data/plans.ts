@@ -54,13 +54,13 @@ export const PLANS: Plan[] = [
     features: {
       id: [
         'Semua fitur Fun Basic termasuk',
-        'Aplikasi desktop Funcambooth (1 perangkat)',
+        'Aplikasi GENZCAM Desktop (1 perangkat)',
         'Tethering kamera DSLR Canon & Sony',
         'Auto-print ke printer thermal & branding kustom',
       ],
       en: [
         'Everything in Fun Basic included',
-        'Funcambooth desktop app (1 device)',
+        'GENZCAM Desktop app (1 device)',
         'Canon & Sony DSLR camera tethering',
         'Thermal auto-print & custom kiosk branding',
       ],

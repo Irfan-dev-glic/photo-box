@@ -101,7 +101,14 @@ export function FramesPage() {
                 }}
                 className="block"
               >
-                <FramePreviewThumb frame={frame} />
+                <div className="relative">
+                  <FramePreviewThumb frame={frame} />
+                  {frame.artworkUrl && (
+                    <span className="absolute left-2 top-2 rounded-full bg-[#C6FF3D] px-2 py-0.5 font-mono-label text-[9px] font-bold text-[#0A0A0A]">
+                      {locale === 'id' ? 'BARU' : 'NEW'}
+                    </span>
+                  )}
+                </div>
                 <h2 className="mt-3 font-display text-base font-bold text-[var(--text)] truncate">
                   {frame.title}
                 </h2>

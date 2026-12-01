@@ -71,14 +71,14 @@ export const COPY: Record<
       titleStart: 'Photobooth ',
       titleHighlight: 'Online',
       subtitle:
-        'Potret langsung lewat webcam laptop atau kamera HP, pilih ratusan frame 9:16, tambah filter dan stiker, lalu unduh atau bagikan lewat QR tanpa instal aplikasi.',
+        'Potret langsung lewat webcam laptop atau kamera HP, pilih dari koleksi frame 9:16, tambah filter dan stiker, lalu unduh atau bagikan lewat QR tanpa instal aplikasi.',
       primaryCta: 'Gas Foto!',
       secondaryCta: 'Intip Semua Frame',
       privacyNote: 'Diproses lokal di browser · Resolusi 1080×1920',
     },
     ticker: 'FOTO • EDIT • BAGIKAN • TANPA APLIKASI • UNDUH INSTAN • ',
     about: {
-      eyebrow: 'Kenapa Funcam',
+      eyebrow: 'Kenapa GENZCAM',
       title: 'Dari sesi santai kamar hingga booth acara ratusan tamu',
       subtitle:
         'Satu platform yang ringan di browser untuk pemakaian harian, sekaligus siap diandalkan vendor event dengan dukungan kamera DSLR dan printer thermal.',
@@ -119,7 +119,7 @@ export const COPY: Record<
       viewAllBtn: 'Intip Semua Frame',
     },
     desktop: {
-      eyebrow: 'Funcambooth Desktop',
+      eyebrow: 'GENZCAM Desktop',
       title: 'Bawa ke event offline dengan DSLR dan printer thermal',
       subtitle:
         'Untuk vendor photobooth dan event organizer, hubungkan kamera Canon atau Sony via USB dan cetak strip 4-cut otomatis di lokasi acara.',
@@ -128,7 +128,7 @@ export const COPY: Record<
         'Auto-print instan ke printer thermal ukuran 4R / 2R strip',
         'Kustom layar kiosk, logo event, dan QR galeri otomatis',
       ],
-      cta: 'Lihat Detail Funcambooth',
+      cta: 'Lihat Detail GENZCAM Desktop',
     },
     pricing: {
       eyebrow: 'Paket Langganan',
@@ -166,14 +166,14 @@ export const COPY: Record<
       titleStart: 'Online ',
       titleHighlight: 'Photobooth',
       subtitle:
-        'Snap directly from your laptop webcam or phone camera, pick from hundreds of 9:16 frames, layer filters and stickers, then download or share via QR with zero installs.',
+        'Snap directly from your laptop webcam or phone camera, pick from a collection of 9:16 frames, layer filters and stickers, then download or share via QR with zero installs.',
       primaryCta: 'Start Booth',
       secondaryCta: 'Browse Frames',
       privacyNote: 'Processed locally in browser · 1080×1920 HD output',
     },
     ticker: 'SNAP • EDIT • SHARE • NO APP NEEDED • INSTANT DOWNLOAD • ',
     about: {
-      eyebrow: 'Why Funcam',
+      eyebrow: 'Why GENZCAM',
       title: 'From casual bedroom strips to hundred-guest event booths',
       subtitle:
         'A lightweight browser studio for everyday snaps, paired with commercial DSLR tethering and thermal auto-print for event professionals.',
@@ -203,7 +203,7 @@ export const COPY: Record<
     ],
     gallery: {
       eyebrow: 'Booth Workflow',
-      title: 'Inside the Funcam capture experience',
+      title: 'Inside the GENZCAM capture experience',
       subtitle: 'Designed so first-time guests and everyday creators finish a full strip in under a minute.',
     },
     frames: {
@@ -214,7 +214,7 @@ export const COPY: Record<
       viewAllBtn: 'Browse All Frames',
     },
     desktop: {
-      eyebrow: 'Funcambooth Desktop',
+      eyebrow: 'GENZCAM Desktop',
       title: 'Run live offline events with DSLR tethering & thermal print',
       subtitle:
         'Built for photobooth vendors and organizers: connect Canon or Sony cameras over USB and auto-print 4-cut strips on site.',
@@ -223,7 +223,7 @@ export const COPY: Record<
         'Instant thermal printer output for 4R & 2R strips',
         'Custom event kiosk screens and automated QR gallery',
       ],
-      cta: 'Explore Funcambooth',
+      cta: 'Explore GENZCAM Desktop',
     },
     pricing: {
       eyebrow: 'Subscription Plans',

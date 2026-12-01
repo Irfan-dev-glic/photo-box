@@ -9,6 +9,39 @@ interface Props {
 export function FramePreviewThumb({ frame, className = '' }: Props) {
   const samplePhotos = [ASSETS.portrait1, ASSETS.portrait2, ASSETS.heroSession, ASSETS.portrait1];
 
+  if (frame.artworkUrl) {
+    const { width, height } = frame.canvas;
+    const percent = (value: number, size: number) => `${(value / size) * 100}%`;
+    return (
+      <div
+        role="img"
+        aria-label={frame.title}
+        className={`relative aspect-[9/16] w-full overflow-hidden rounded-xl border-2 border-[var(--stroke-color)] select-none ${className}`}
+        style={{ backgroundColor: frame.bgColor }}
+      >
+        <img src={frame.artworkUrl} alt="" loading="lazy" className="absolute inset-0 h-full w-full" />
+        {frame.slots.map((slot, idx) => (
+          <div
+            key={idx}
+            className="absolute overflow-hidden bg-[var(--surface-2)]"
+            style={{
+              left: percent(slot.x, width), top: percent(slot.y, height),
+              width: percent(slot.w, width), height: percent(slot.h, height),
+              transform: slot.rotate ? `rotate(${slot.rotate}deg)` : undefined,
+              borderRadius: `${percent(frame.slotRadius ?? 0, slot.w)} / ${percent(frame.slotRadius ?? 0, slot.h)}`,
+              boxShadow: `0 0 0 1px ${frame.accentColor}`,
+            }}
+          >
+            <img src={samplePhotos[idx]} alt="" loading="lazy" className="h-full w-full object-cover" />
+          </div>
+        ))}
+        <span className="absolute inset-x-1 bottom-[2.3%] truncate text-center font-mono-label text-[clamp(5px,0.65vw,9px)] font-bold" style={{ color: frame.textColor }}>
+          {frame.footerLabel}
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div
       className={`relative aspect-[9/16] w-full overflow-hidden rounded-xl border-2 border-[var(--stroke-color)] p-2.5 flex flex-col justify-between select-none ${className}`}

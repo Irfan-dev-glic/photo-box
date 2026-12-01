@@ -90,7 +90,7 @@ export function BoothResultPage({ token }: { token: string }) {
 
             <a
               href={record.imageDataUrl}
-              download={`funcam-share-${record.token.slice(0, 6)}.jpg`}
+              download={`genzcam-share-${record.token.slice(0, 6)}.jpg`}
               className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#0A0A0A] bg-[#C6FF3D] py-3 text-sm font-extrabold text-[#0A0A0A] pop-shadow pop-shadow-hover"
             >
               <Download className="h-4 w-4" />

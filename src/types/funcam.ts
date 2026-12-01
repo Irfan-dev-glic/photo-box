@@ -29,6 +29,8 @@ export interface FrameTemplate {
   footerLabel: string;
   badgeText?: string;
   overlayDataUrl?: string;
+  artworkUrl?: string;
+  slotRadius?: number;
   usageCount: number;
   authorName: string;
   createdAt?: string;

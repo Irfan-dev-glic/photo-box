@@ -13,7 +13,7 @@ export function AppsPage() {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
         <div className="lg:col-span-6 space-y-5">
           <p className="font-mono-label text-xs font-bold uppercase text-[#C6FF3D] bg-[#0A0A0A] inline-block px-2.5 py-1 rounded">
-            FUNCAMBOOTH DESKTOP
+            GENZCAM Desktop
           </p>
           <h1 className="font-display text-4xl font-extrabold text-[var(--text)] sm:text-5xl">
             {locale === 'id'
@@ -58,8 +58,8 @@ export function AppsPage() {
                   ? `Installer ${os === 'windows' ? '.exe' : '.dmg'} Siap`
                   : `${os === 'windows' ? '.exe' : '.dmg'} Installer Ready`
                 : locale === 'id'
-                ? `Unduh Funcambooth (${os === 'windows' ? 'Windows' : 'macOS'})`
-                : `Download Funcambooth (${os === 'windows' ? 'Windows' : 'macOS'})`}
+                ? `Unduh GENZCAM Desktop (${os === 'windows' ? 'Windows' : 'macOS'})`
+                : `Download GENZCAM Desktop (${os === 'windows' ? 'Windows' : 'macOS'})`}
             </button>
             <button
               type="button"
@@ -86,7 +86,7 @@ export function AppsPage() {
           <div className="overflow-hidden rounded-3xl border-2 border-[var(--stroke-color)] pop-shadow">
             <img
               src={ASSETS.desktopApp}
-              alt="Funcambooth DSLR and thermal printer setup"
+              alt="GENZCAM Desktop DSLR and thermal printer setup"
               referrerPolicy="no-referrer"
               className="aspect-[16/9] w-full object-cover"
             />
